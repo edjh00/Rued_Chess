@@ -18,6 +18,8 @@ import { roomCode } from '../features/online/protocol'
 
 const OnlinePage = lazy(() => import('../features/online/OnlinePage').then(module => ({ default: module.OnlinePage })))
 const LeaderboardPage = lazy(() => import('../features/online/LeaderboardPage').then(module => ({ default: module.LeaderboardPage })))
+const OnlinePausedPage = lazy(() => import('../features/online/OnlinePausedPage').then(module => ({ default: module.OnlinePausedPage })))
+const onlineEnabled = import.meta.env.VITE_ONLINE_ENABLED === 'true'
 
 type Page = 'home' | 'play' | 'game' | 'computer' | 'settings' | 'learn' | 'history' | 'analysis' | 'online' | 'leaderboard'
 const preview = new Chess()
@@ -43,7 +45,7 @@ const phases = [
   ['01', 'Chess Core', 'Tablero, reglas, capturas, jaque mate, promoción y tablas.', 'Primera versión lista'],
   ['02', 'User Interface', 'Identidad Rued Chess, responsive, relojes, sonidos y animaciones.', 'En desarrollo'],
   ['03', 'Computer Engine', 'Stockfish, cuatro dificultades, pistas y análisis de partidas.', 'Primera versión lista'],
-  ['04', 'Multiplayer', 'Cuentas, salas online, Elo y clasificación.', 'En desarrollo'],
+  ['04', 'Multiplayer', 'Salas online, Elo y clasificación.', 'En pausa'],
   ['05', 'Production', 'Pruebas ampliadas, documentación y despliegue público.', 'Próximamente'],
 ]
 
@@ -85,7 +87,7 @@ export default function App() {
     return <div className="mode-grid">
       <button className="mode-card available-mode" onClick={() => setModal('local')}><div className="mode-card-top"><div className="mode-icon"><Users size={25}/></div><span className="available-tag">DISPONIBLE</span></div><h3>Frente a frente</h3><p>Un tablero. Dos mentes.<br/>El desafío de siempre, a tu lado.</p><div className="mode-card-bottom"><span>Jugar en local</span><Swords size={18}/></div></button>
       <button className="mode-card available-mode" onClick={() => setModal('computer')}><div className="mode-card-top"><div className="mode-icon"><Cpu size={25}/></div><span className="available-tag">DISPONIBLE</span></div><h3>Contra la máquina</h3><p>Pon a prueba tu estrategia.<br/>Cuatro niveles. Un nuevo desafío.</p><div className="mode-card-bottom"><span>Elegir dificultad</span><Shield size={17}/></div></button>
-      <button className="mode-card available-mode" onClick={() => navigate('online')}><div className="mode-card-top"><div className="mode-icon"><Globe2 size={25}/></div></div><h3>Online</h3><p>Crea una sala privada para un amigo o busca un rival para competir por Elo.</p><div className="mode-card-bottom"><span>Ir a Online</span><Globe2 size={17}/></div></button>
+      <button className="mode-card" onClick={() => navigate('online')}><div className="mode-card-top"><div className="mode-icon"><Globe2 size={25}/></div><span className="available-tag">EN PAUSA</span></div><h3>Online</h3><p>Las salas y la clasificación volverán en una próxima actualización.</p><div className="mode-card-bottom"><span>Ver detalles</span><Globe2 size={17}/></div></button>
     </div>
   }
 
@@ -114,9 +116,9 @@ export default function App() {
           <section className="journey-banner"><div className="journey-icon"><Layers3 size={25}/></div><div><h3>Un reino en construcción.</h3><p>Esta es la primera jugada. Lo mejor está por venir.</p></div><button className="text-button" onClick={() => setModal('roadmap')}>Ver el camino <span className="roadmap-count">6 fases</span></button></section>
           <footer className="page-footer"><span>RUED CHESS</span><span>Hecho para quienes piensan su próximo movimiento.</span><span>EST. 2026</span></footer>
         </div>}
-        {page === 'play' && <section className="play-page page-enter"><div className="page-heading"><div><p className="eyebrow">CADA PARTIDA, UN NUEVO COMIENZO</p><h1>Elige tu desafío<span>.</span></h1></div><Swords size={38} strokeWidth={1}/></div><p className="page-intro">Elige una partida local, contra la máquina o en línea.</p>{hasGame && <div className="resume-banner"><div><strong>{session.isFinished ? 'Tu última partida está aquí.' : 'Tienes una partida en curso.'}</strong><p>{session.game.history().length} movimientos guardados en este navegador.</p></div><button className="primary-button" onClick={() => navigate('game')}>{session.isFinished ? 'Ver partida' : 'Continuar'}</button></div>}{modeCards()}<div className="play-note"><Shield size={22}/><div><h3>Lo esencial, desde el primer movimiento.</h3><p>Las partidas locales y contra la máquina ofrecen reloj opcional y ayudas para aprender a tu ritmo.</p></div></div></section>}
+        {page === 'play' && <section className="play-page page-enter"><div className="page-heading"><div><p className="eyebrow">CADA PARTIDA, UN NUEVO COMIENZO</p><h1>Elige tu desafío<span>.</span></h1></div><Swords size={38} strokeWidth={1}/></div><p className="page-intro">Elige una partida local o juega contra la máquina.</p>{hasGame && <div className="resume-banner"><div><strong>{session.isFinished ? 'Tu última partida está aquí.' : 'Tienes una partida en curso.'}</strong><p>{session.game.history().length} movimientos guardados en este navegador.</p></div><button className="primary-button" onClick={() => navigate('game')}>{session.isFinished ? 'Ver partida' : 'Continuar'}</button></div>}{modeCards()}<div className="play-note"><Shield size={22}/><div><h3>Lo esencial, desde el primer movimiento.</h3><p>Las partidas locales y contra la máquina ofrecen reloj opcional y ayudas para aprender a tu ritmo.</p></div></div></section>}
         {(page === 'online' || page === 'leaderboard') && <Suspense fallback={<p className="notice" role="status">Cargando…</p>}>
-          {page === 'online' ? <OnlinePage preferences={preferences} onLeaderboard={() => navigate('leaderboard')}/> : <LeaderboardPage onPlay={() => navigate('online')}/>}
+          {!onlineEnabled ? <OnlinePausedPage leaderboard={page === 'leaderboard'}/> : page === 'online' ? <OnlinePage preferences={preferences} onLeaderboard={() => navigate('leaderboard')}/> : <LeaderboardPage onPlay={() => navigate('online')}/>}
         </Suspense>}
         {page === 'game' && <GamePage key={session.id} session={session} preferences={preferences} onReview={saved => { setReview(saved); navigate('analysis') }}/>}
         {page === 'computer' && <GamePage key={computerSession.id} session={computerSession} preferences={preferences} onReview={saved => { setReview(saved); navigate('analysis') }}/>}
