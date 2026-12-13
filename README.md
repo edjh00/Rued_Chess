@@ -53,7 +53,7 @@ Capturas de la versión en desarrollo.
 
 | Función | Qué puedes hacer |
 | --- | --- |
-| Ajedrez | Jugar entre dos personas en el mismo dispositivo o ante Stockfish 19 Lite en Fácil, Medio, Difícil o Experto. También incluye el Consejero Real, historial y análisis. |
+| Ajedrez | Jugar entre dos personas en el mismo dispositivo o ante Stockfish 19 Lite en Fácil, Medio, Difícil o Experto. Fácil y Medio dejan más oportunidades; Difícil y Experto usan perfiles de búsqueda más fuertes. Incluye el Consejero Real, historial y análisis. |
 | Damas | Juega frente a frente o reta a un motor propio en Fácil, Medio, Difícil o Experto. Incluye reloj opcional, color configurable, capturas encadenadas, coronación, deshacer, rendición, revancha, tablero ajustable e historial exportable. |
 | Sudoku | Resuelve tableros con cuatro dificultades y modo práctica. Incluye notas, pistas, revisión de errores, deshacer, reloj opcional y tamaño ajustable. |
 | Sopa de letras | Próximamente: búsqueda de palabras con selección táctil. |
