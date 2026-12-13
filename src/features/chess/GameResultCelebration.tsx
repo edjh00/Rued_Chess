@@ -3,7 +3,7 @@ import { Crown, Handshake, Shield, Swords } from 'lucide-react'
 import { Modal } from '../../components/Modal'
 import type { GameResult } from './result'
 
-export function GameResultCelebration({ result, moves, onNewGame, blocked = false }: { result: GameResult; moves: number; onNewGame: () => void; blocked?: boolean }) {
+export function GameResultCelebration({ result, moves, onNewGame, blocked = false, signature = 'EVERY MOVE DEFINES YOUR REIGN.' }: { result: GameResult; moves: number; onNewGame: () => void; blocked?: boolean; signature?: string }) {
   const [visible, setVisible] = useState(false)
   const timer = useRef<number | undefined>(undefined)
   useEffect(() => {
@@ -27,7 +27,7 @@ export function GameResultCelebration({ result, moves, onNewGame, blocked = fals
       <div className="result-score" aria-label={`Resultado: ${result.score}`}><span>BLANCAS</span><strong>{result.score}</strong><span>NEGRAS</span></div>
       <p className="result-reason">{result.reason}<span>{moves} movimientos</span></p>
       <div className="result-actions"><button className="primary-button" onClick={() => { setVisible(false); onNewGame() }}><Swords size={18}/> Otra partida</button><button className="secondary-button" onClick={() => setVisible(false)}>Ver tablero</button></div>
-      <p className="result-signature">EVERY MOVE DEFINES YOUR REIGN.</p>
+      <p className="result-signature">{signature}</p>
     </div>
   </Modal>
 }

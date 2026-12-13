@@ -1,10 +1,10 @@
-# ♞ Rued Chess — Ajedrez para el navegador
+# ♞ Rued Games — Juegos para pensar y jugar
 
-**Every move defines your reign.**
+**Think clearly. Play your way.**
 
-STRATEGY · PRECISION · MASTERY
+STRATEGY · LOGIC · PLAY
 
-**[Jugar la demo de Rued Chess](https://rued-chess.pages.dev/)**
+**[Jugar la demo de Rued Games](https://rued-chess.pages.dev/)**
 
 **Índice**
 
@@ -25,9 +25,9 @@ STRATEGY · PRECISION · MASTERY
 
 ## ¿De qué trata el proyecto?
 
-Rued Chess es un juego de ajedrez para el navegador. Puedes jugar con otra persona en el mismo dispositivo, enfrentarte a Stockfish o aprender desde cero con el **Consejero Real**. La interfaz está en español y usa la paleta **Obsidiana y Rubí**. Las piezas de marfil y obsidiana tienen relieve 2.5D y un detalle rubí en la base. Se juegan sobre un tablero lavanda visto desde arriba.
+Rued Games es un espacio de juegos para el navegador. Reúne experiencias de estrategia y lógica con una identidad visual común en español y la paleta **Obsidiana y Rubí**. Ajedrez conserva el tablero lavanda y sus piezas con relieve 2.5D; Damas se puede jugar frente a frente o contra un motor propio con cuatro niveles. Sudoku y sopa de letras llegarán en siguientes etapas.
 
-En **Jugar**, elige partida local o contra la máquina. Si es tu primera vez, entra en **Aprender** para practicar con ejercicios guiados antes de jugar una partida completa.
+En **Juegos**, elige Ajedrez o Damas. En Ajedrez puedes jugar una partida local, retar a Stockfish o aprender con el **Consejero Real**.
 
 ## Capturas de pantalla
 
@@ -53,10 +53,12 @@ Capturas de la versión en desarrollo.
 
 | Función | Qué puedes hacer |
 | --- | --- |
-| Partida local | Jugar entre dos personas en el mismo dispositivo, con reloj opcional y giro automático configurable. |
-| Contra la máquina | Jugar con blancas o negras ante Stockfish 19 Lite en Fácil, Medio, Difícil o Experto. Fácil y Medio eligen entre varias jugadas para dejar más oportunidades. Difícil y Experto usan perfiles de búsqueda más fuertes. |
+| Ajedrez | Jugar entre dos personas en el mismo dispositivo o ante Stockfish 19 Lite en Fácil, Medio, Difícil o Experto. Fácil y Medio dejan más oportunidades; Difícil y Experto usan perfiles de búsqueda más fuertes. Incluye el Consejero Real, historial y análisis. |
+| Damas | Juega frente a frente o reta a un motor propio en Fácil, Medio, Difícil o Experto. Incluye reloj opcional, color configurable, capturas encadenadas, coronación, deshacer, rendición, revancha, tablero ajustable e historial exportable. |
+| Sudoku | Resuelve tableros con cuatro dificultades y modo práctica. Incluye notas, pistas, revisión de errores, deshacer, reloj opcional y tamaño ajustable. |
+| Sopa de letras | Próximamente: búsqueda de palabras con selección táctil. |
 | Online | En pausa temporalmente. Las partidas locales y contra la máquina siguen disponibles. |
-| Consejero Real | Completar 13 lecciones, jugar una partida guiada sin reloj y pedir pistas en tres pasos. El consejero también puede advertirte si dejas expuesta una pieza. |
+| Consejero Real | Completar 13 lecciones de ajedrez, jugar una partida guiada sin reloj y pedir pistas en tres pasos. El consejero también puede advertirte si dejas expuesta una pieza. |
 | Historial y análisis | Revisar hasta 50 partidas, recorrer jugada a jugada, exportar en formato PGN y pedir a Stockfish una evaluación de las posiciones. |
 | Práctica personalizada | Volver a jugar posiciones de tus partidas analizadas y practicar temas como protección de piezas, capturas, jaques y mejora de posición. |
 | Controles de partida | Deshacer, girar y cambiar el tamaño del tablero, rendirse con confirmación o pedir revancha. Los finales tienen mensajes propios y la victoria se celebra con una corona animada. |
@@ -126,7 +128,7 @@ El modo online y la clasificación están pausados temporalmente. La interfaz no
 
 ## Configuración de anuncios
 
-Rued Chess se puede jugar sin anuncios. El juego local, Stockfish y las lecciones están disponibles sin cuenta.
+Rued Games se puede jugar sin anuncios ni cuenta. Las partidas locales, Stockfish y las lecciones están disponibles en el navegador.
 
 ## Estado del proyecto
 

@@ -1,4 +1,4 @@
-# Rued Chess — Development
+# Rued Games — Development
 
 El estado describe entregables reales; no se asigna un porcentaje global a fases de tamaños diferentes.
 
@@ -13,7 +13,7 @@ El estado describe entregables reales; no se asigna un porcentaje global a fases
 - [x] Configurar el repositorio público de GitHub `edjh00/Rued_Chess` y la rama `main`.
 - [ ] Definir la licencia del código propio.
 
-## Phase 01 — Chess Core
+## Phase 01 — Ajedrez
 
 - [x] Tablero y piezas SVG propias.
 - [x] Movimientos legales, capturas y turnos.
@@ -26,7 +26,7 @@ El estado describe entregables reales; no se asigna un porcentaje global a fases
 ## Phase 02 — User Interface
 
 - [x] Inicio, selección de modo y partida local.
-- [x] Identidad Rued Chess y diseño responsive.
+- [x] Identidad Obsidiana y Rubí, adaptada al catálogo Rued Games.
 - [x] Historial de movimientos durante la partida.
 - [x] Ajustes de ayudas, coordenadas y giro automático.
 - [x] Controles de teclado, diálogos nativos y movimiento reducido.
@@ -69,10 +69,18 @@ El estado describe entregables reales; no se asigna un porcentaje global a fases
 - [x] Salas privadas y búsqueda clasificatoria mediante Socket.IO.
 - [x] Validación de jugadas, reloj 5+3 y reconexión en el servidor.
 - [x] Elo, registro de resultados y tabla pública.
-- [ ] Conectar los servicios de producción y probar el acceso con dos cuentas.
+- [ ] Conectar los servicios de producción y probar el acceso con dos cuentas (en pausa).
 - [ ] Mostrar el historial online en el perfil del jugador.
 
-## Phase 05 — Production
+## Phase 05 — Nuevos juegos
+
+- [x] Crear un catálogo común de juegos.
+- [x] Añadir Damas local y un motor propio con cuatro niveles.
+- [x] Compartir reloj configurable, orientación, ayudas, sonido, deshacer, rendición y revancha.
+- [ ] Añadir Sudoku con niveles y guardado de progreso.
+- [ ] Añadir sopa de letras con selección táctil.
+
+## Phase 06 — Production
 
 - [ ] Ampliar pruebas de integración y de interfaz.
 - [ ] Integración continua en GitHub.
@@ -86,5 +94,5 @@ El estado describe entregables reales; no se asigna un porcentaje global a fases
 - Chess.js concentra la validación. La UI no reimplementa reglas.
 - PGN completo conserva tanto posiciones como historia al recargar; FEN por sí solo no preserva la triple repetición.
 - El almacenamiento local conserva una sesión por modo, un historial de hasta 50 partidas y el progreso de aprendizaje. Reemplazar una partida la archiva primero y se cancela si falla el guardado.
-- Los modos futuros aparecen identificados, sin simular oponentes, rankings ni usuarios conectados.
+- Los juegos futuros aparecen identificados, sin simular contenido o progreso inexistente.
 - GitHub aloja el código público y Cloudflare Pages sirve la demo. La activación de los servicios online está pendiente.
