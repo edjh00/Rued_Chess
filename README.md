@@ -55,7 +55,7 @@ Capturas de la versión en desarrollo.
 | --- | --- |
 | Partida local | Jugar entre dos personas en el mismo dispositivo, con reloj opcional y giro automático configurable. |
 | Contra la máquina | Jugar con blancas o negras ante Stockfish 19 Lite en Fácil, Medio, Difícil o Experto. Fácil y Medio eligen entre varias jugadas para dejar más oportunidades. Difícil y Experto usan perfiles de búsqueda más fuertes. |
-| Online | Crea una sala privada por enlace o busca un rival para jugar por Elo. Ambas opciones usan 5 minutos + 3 segundos por jugada. Requiere configurar los servicios online. |
+| Online | En pausa temporalmente. Las partidas locales y contra la máquina siguen disponibles. |
 | Consejero Real | Completar 13 lecciones, jugar una partida guiada sin reloj y pedir pistas en tres pasos. El consejero también puede advertirte si dejas expuesta una pieza. |
 | Historial y análisis | Revisar hasta 50 partidas, recorrer jugada a jugada, exportar en formato PGN y pedir a Stockfish una evaluación de las posiciones. |
 | Práctica personalizada | Volver a jugar posiciones de tus partidas analizadas y practicar temas como protección de piezas, capturas, jaques y mejora de posición. |
@@ -81,7 +81,7 @@ Las partidas locales y contra la máquina, los ajustes y el progreso de las lecc
 | Chess.js | Validación de jugadas, reglas y gestión del PGN. |
 | Stockfish.js 19 Lite | Rival y análisis. El motor usa WebAssembly en un Web Worker del navegador. |
 | Node.js y Socket.IO | Salas, emparejamiento y partidas en tiempo real. |
-| Supabase | Acceso por correo, resultados y Elo. |
+| Supabase | Perfiles, resultados y Elo del modo online, actualmente en pausa. |
 | Lucide React | Iconos de la interfaz. |
 | Vitest | Pruebas automatizadas de reglas, sesiones, tablero y motor. |
 | GitHub | Control de versiones y revisión de cambios. |
@@ -122,9 +122,7 @@ Cloudflare Web Analytics está activo para medir visitas y rendimiento de la dem
 
 ## Partidas online y clasificación
 
-En **Jugar → Online**, crea una sala amistosa para compartir o usa **Buscar rival** para jugar una clasificatoria. La tabla pública muestra el puesto, el nombre, el Elo y el número de partidas clasificatorias.
-
-Consulta la [guía para habilitar el multijugador](docs/ONLINE.md) y conectar el servidor de partidas y Supabase a Cloudflare Pages.
+El modo online y la clasificación están pausados temporalmente. La interfaz no solicita iniciar sesión mientras el modo está desactivado. Para conocer la configuración técnica cuando se retome, consulta la [guía del multijugador](docs/ONLINE.md).
 
 ## Configuración de anuncios
 
@@ -132,7 +130,7 @@ Rued Chess se puede jugar sin anuncios. El juego local, Stockfish y las leccione
 
 ## Estado del proyecto
 
-La demo incluye juego local, partidas contra la máquina, lecciones y análisis. El multijugador y la clasificación requieren activar los servicios online en la demo. El [plan de desarrollo](docs/ROADMAP.md) recoge las siguientes fases.
+La demo incluye juego local, partidas contra la máquina, lecciones y análisis. El multijugador y la clasificación están en pausa por ahora. El [plan de desarrollo](docs/ROADMAP.md) recoge las siguientes fases.
 
 ## Autor
 
