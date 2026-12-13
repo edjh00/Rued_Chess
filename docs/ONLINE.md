@@ -1,5 +1,7 @@
 # Partidas online y clasificación
 
+> **Estado: en pausa.** La demo no muestra el inicio de sesión, las salas ni la clasificación. Las partidas locales y contra la máquina siguen disponibles. Para reactivar este modo más adelante, define `VITE_ONLINE_ENABLED=true` en la compilación de Cloudflare Pages y completa la configuración de esta guía.
+
 Cloudflare Pages sirve el frontend. Un proceso Node.js con Socket.IO controla las partidas y los relojes. Supabase autentica a los jugadores, guarda los resultados clasificatorios y actualiza el Elo.
 
 ## Preparar Supabase
