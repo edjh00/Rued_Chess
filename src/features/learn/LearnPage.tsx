@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react'
 import { Chess, type Square } from 'chess.js'
-import { Crown, Check, ArrowRight } from 'lucide-react'
+import { BookOpen, Crown, Check, ArrowRight } from 'lucide-react'
 import { Board } from '../chess/Board'
+import { CheckersGuide } from '../checkers/CheckersGuide'
 import { lessons } from './lessons'
 import { GuidedChallenges } from './GuidedChallenges'
 import { readStorage, writeStorage } from '../../lib/storage'
@@ -10,6 +11,7 @@ import type { SavedGame } from '../chess/archive'
 
 export function LearnPage({ onGuided, onHistory, onPractice }: { onGuided: () => void; onHistory: () => void; onPractice: (game: SavedGame, ply: number) => void }) {
   const [training] = useState(personalTraining)
+  const [guide, setGuide] = useState<'chess' | 'checkers'>('chess')
   const [mode, setMode] = useState<'lessons' | 'challenges'>('lessons')
   const [index, setIndex] = useState(0)
   const [completed, setCompleted] = useState<string[]>(() => { try { const value = JSON.parse(readStorage('royal-chess.lessons.v1') ?? '[]'); return Array.isArray(value) ? [...new Set<string>(value.filter(id => lessons.some(lesson => lesson.id === id)))] : [] } catch { return [] } })
@@ -28,7 +30,12 @@ export function LearnPage({ onGuided, onHistory, onPractice }: { onGuided: () =>
     setCompleted(next); setSolved(true); setSelected(null)
     setMessage(writeStorage('royal-chess.lessons.v1', JSON.stringify(next)) ? lesson.success : `${lesson.success} Tu navegador no pudo guardar el progreso.`)
   }
-  return <section className="learn-page page-enter"><div className="page-heading"><div><p className="eyebrow">APRENDE A TU RITMO</p><h1>Guía de Ajedrez<span>.</span></h1></div><Crown size={36}/></div><p className="page-intro">Desde tu primera pieza hasta tu primera partida. Aquí puedes probar, equivocarte y volver a intentarlo.</p>
+  return <section className="learn-page page-enter"><div className="page-heading"><div><p className="eyebrow">APRENDE A TU RITMO</p><h1>{guide === 'chess' ? 'Guía de Ajedrez' : 'Aprender'}<span>.</span></h1></div>{guide === 'chess' ? <Crown size={36}/> : <BookOpen size={36}/>}</div><p className="page-intro">{guide === 'chess' ? 'Desde tu primera pieza hasta tu primera partida. Aquí puedes probar, equivocarte y volver a intentarlo.' : 'Elige una guía y aprende las reglas con ejercicios interactivos.'}</p>
+    <div className="lesson-tabs learn-guide-tabs" role="group" aria-label="Guías para aprender">
+      <button className={guide === 'chess' ? 'secondary-button lesson-active' : 'secondary-button'} aria-pressed={guide === 'chess'} onClick={() => setGuide('chess')}><Crown size={16}/> Guía de Ajedrez</button>
+      <button className={guide === 'checkers' ? 'secondary-button lesson-active' : 'secondary-button'} aria-pressed={guide === 'checkers'} onClick={() => setGuide('checkers')}><BookOpen size={16}/> Guía de Damas</button>
+    </div>
+    {guide === 'checkers' ? <CheckersGuide onBack={() => setGuide('chess')} returnLabel="Volver a las guías"/> : <>
     <div className="lesson-tabs" role="group" aria-label="Modos de la Guía de Ajedrez">
       <button className={mode === 'lessons' ? 'secondary-button lesson-active' : 'secondary-button'} aria-pressed={mode === 'lessons'} onClick={() => setMode('lessons')}>Lecciones</button>
       <button className={mode === 'challenges' ? 'secondary-button lesson-active' : 'secondary-button'} aria-pressed={mode === 'challenges'} onClick={() => setMode('challenges')}>Retos guiados</button>

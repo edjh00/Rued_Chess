@@ -73,7 +73,7 @@ function lessonBoard(index: number): CheckersBoard {
   return board
 }
 
-export function CheckersGuide({ onBack }: { onBack: () => void }) {
+export function CheckersGuide({ onBack, returnLabel = 'Volver a Damas' }: { onBack: () => void; returnLabel?: string }) {
   const [index, setIndex] = useState(0)
   const [board, setBoard] = useState(() => lessonBoard(0))
   const [selected, setSelected] = useState<CheckersPosition | null>(null)
@@ -191,9 +191,9 @@ export function CheckersGuide({ onBack }: { onBack: () => void }) {
           <button className="secondary-button" onClick={resetLesson}><RotateCcw size={16}/> Repetir</button>
         </div>
         {solved && index < lessons.length - 1 && <button className="primary-button" onClick={() => chooseLesson(index + 1)}>Siguiente lección <ArrowRight size={16}/></button>}
-        {solved && index === lessons.length - 1 && <button className="primary-button" onClick={onBack}><ArrowLeft size={16}/> Volver a elegir partida</button>}
+        {solved && index === lessons.length - 1 && <button className="primary-button" onClick={onBack}><ArrowLeft size={16}/> {returnLabel}</button>}
       </article>
     </div>
-    <div className="learning-next checkers-guide-finish"><div><p className="eyebrow">REGLAS EN POCAS PALABRAS</p><h2>Captura, encadena y corona.</h2><p>Gana quien captura todas las fichas rivales o las deja sin movimientos legales. Puedes volver a practicar cualquiera de las lecciones.</p></div><button className="secondary-button" onClick={onBack}>Volver a Damas</button></div>
+    <div className="learning-next checkers-guide-finish"><div><p className="eyebrow">REGLAS EN POCAS PALABRAS</p><h2>Captura, encadena y corona.</h2><p>Gana quien captura todas las fichas rivales o las deja sin movimientos legales. Puedes volver a practicar cualquiera de las lecciones.</p></div><button className="secondary-button" onClick={onBack}>{returnLabel}</button></div>
   </section>
 }
