@@ -50,7 +50,7 @@ El estado describe entregables reales; no se asigna un porcentaje global a fases
 - [x] Fácil y Medio con selección ponderada de alternativas y pausas de respuesta.
 - [x] Análisis básico de partidas guardadas, con progreso, cancelación y sugerencias por posición.
 
-## Consejero Real — Aprendizaje
+## Guía de Ajedrez — Aprendizaje
 
 - [x] 13 lecciones interactivas, desde el tablero hasta promoción y enroque.
 - [x] Progreso local y ejercicios repetibles.
@@ -76,6 +76,7 @@ El estado describe entregables reales; no se asigna un porcentaje global a fases
 
 - [x] Crear un catálogo común de juegos.
 - [x] Añadir Damas local y un motor propio con cuatro niveles.
+- [x] Añadir una Guía de Damas con cinco ejercicios interactivos y progreso local.
 - [x] Compartir reloj configurable, orientación, ayudas, sonido, deshacer, rendición y revancha.
 - [ ] Añadir Sudoku con niveles y guardado de progreso.
 - [ ] Añadir sopa de letras con selección táctil.

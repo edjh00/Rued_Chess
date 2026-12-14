@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
-import { Cpu, Crown, Download, Flag, Globe2, Infinity as InfinityIcon, RotateCcw, RefreshCw, Settings2, Shield, Swords, Users } from 'lucide-react'
+import { BookOpen, Cpu, Crown, Download, Flag, Globe2, Infinity as InfinityIcon, RotateCcw, RefreshCw, Settings2, Shield, Swords, Users } from 'lucide-react'
 import { Modal } from '../../components/Modal'
 import { GameResultCelebration } from '../chess/GameResultCelebration'
 import type { Preferences } from '../chess/GamePage'
@@ -8,6 +8,7 @@ import { TimeControlSelect } from '../chess/TimeControlSelect'
 import { playSound, unlockAudio } from '../../lib/sound'
 import { readStorage, writeStorage } from '../../lib/storage'
 import { applyCheckersMove, chooseCheckersMove, createCheckersBoard, legalCheckersMoves, positionName, type CheckersBoard, type CheckersDifficulty, type CheckersMove, type CheckersPosition, type CheckersSide } from './engine'
+import { CheckersGuide } from './CheckersGuide'
 
 type Setup = { opponent: 'local' | 'computer'; humanSide: CheckersSide; difficulty: CheckersDifficulty; control: TimeControl }
 type PlayedMove = { side: CheckersSide; from: string; to: string; capture: boolean }
@@ -78,7 +79,7 @@ export function CheckersPage({ preferences, onOnline }: { preferences: Preferenc
   const matchRef = useRef(match)
   const [undoStack, setUndoStack] = useState<Match[]>([])
   const [message, setMessage] = useState('')
-  const [stage, setStage] = useState<'select' | 'game'>('select')
+  const [stage, setStage] = useState<'select' | 'game' | 'guide'>('select')
   const [showSetup, setShowSetup] = useState(false)
   const [confirmResign, setConfirmResign] = useState(false)
   const [flipped, setFlipped] = useState(setup.opponent === 'computer' && setup.humanSide === 'black')
@@ -314,6 +315,8 @@ export function CheckersPage({ preferences, onOnline }: { preferences: Preferenc
   const files = oriented ? [7, 6, 5, 4, 3, 2, 1, 0] : [0, 1, 2, 3, 4, 5, 6, 7]
   const rows = oriented ? [7, 6, 5, 4, 3, 2, 1, 0] : [0, 1, 2, 3, 4, 5, 6, 7]
 
+  if (stage === 'guide') return <section className="play-page checkers-guide-page page-enter"><CheckersGuide onBack={() => setStage('select')}/></section>
+
   function player(side: CheckersSide) {
     const active = match.turn === side && !match.winner
     const isHuman = setup.opponent === 'local' || side === setup.humanSide
@@ -338,6 +341,7 @@ export function CheckersPage({ preferences, onOnline }: { preferences: Preferenc
         <button className="mode-card available-mode" onClick={() => chooseOpponent('computer')}><div className="mode-card-top"><div className="mode-icon"><Cpu size={25}/></div><span className="available-tag">DISPONIBLE</span></div><h3>Contra la máquina</h3><p>Pon a prueba tu estrategia.<br/>Cuatro niveles. Un nuevo desafío.</p><div className="mode-card-bottom"><span>Elegir dificultad</span><Shield size={17}/></div></button>
         <button className="mode-card" onClick={onOnline}><div className="mode-card-top"><div className="mode-icon"><Globe2 size={25}/></div><span className="available-tag">EN PAUSA</span></div><h3>Online</h3><p>Las salas y la clasificación volverán en una próxima actualización.</p><div className="mode-card-bottom"><span>Ver detalles</span><Globe2 size={17}/></div></button>
       </div>
+      <div className="learning-next checkers-guide-promo"><div><p className="eyebrow">¿PRIMERA PARTIDA?</p><h2>Guía de Damas.</h2><p>Aprende a mover, capturar, encadenar y coronar con cinco ejercicios interactivos.</p></div><button className="secondary-button" onClick={() => setStage('guide')}><BookOpen size={17}/> Aprender a jugar</button></div>
       <div className="play-note"><Shield size={22}/><div><h3>Lo esencial, desde el primer movimiento.</h3><p>Elige el tiempo y juega a tu ritmo. Enfrenta a alguien en el mismo dispositivo o practica contra cuatro niveles de dificultad.</p></div></div>
     </div> : <>
     <header className="match-heading"><div><p className="eyebrow">RUED GAMES · DAMAS</p><h1>Damas</h1></div><span className="match-level">{setup.opponent === 'computer' ? `Rued Games · ${difficultyLabels[setup.difficulty]}` : 'Frente a frente'} · {timeControls[setup.control].label}</span></header>

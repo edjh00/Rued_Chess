@@ -13,7 +13,6 @@ STRATEGY · LOGIC · PLAY
   - [Inicio](#inicio)
   - [Partida local](#partida-local)
   - [Contra la máquina](#contra-la-máquina)
-  - [Consejero Real](#consejero-real)
 - [Modos y funcionalidades](#modos-y-funcionalidades)
 - [Stack tecnológico](#stack-tecnológico)
 - [Desarrollo local](#desarrollo-local)
@@ -25,9 +24,9 @@ STRATEGY · LOGIC · PLAY
 
 ## ¿De qué trata el proyecto?
 
-Rued Games es un espacio de juegos para el navegador. Reúne experiencias de estrategia y lógica con una identidad visual común en español y la paleta **Obsidiana y Rubí**. Ajedrez conserva el tablero lavanda y sus piezas con relieve 2.5D; Damas se puede jugar frente a frente o contra un motor propio con cuatro niveles. Sudoku y sopa de letras llegarán en siguientes etapas.
+Rued Games es un espacio de juegos para el navegador. Reúne experiencias de estrategia y lógica con una identidad visual común en español y la paleta **Obsidiana y Rubí**. Ajedrez conserva el tablero lavanda y sus piezas con relieve 2.5D; Damas y Sudoku están disponibles para jugar y aprender. La sopa de letras está en preparación.
 
-En **Juegos**, elige Ajedrez o Damas. En Ajedrez puedes jugar una partida local, retar a Stockfish o aprender con el **Consejero Real**.
+En **Juegos**, elige Ajedrez, Damas o Sudoku. La **Guía de Ajedrez** y la **Guía de Damas** enseñan las reglas con ejercicios interactivos.
 
 ## Capturas de pantalla
 
@@ -45,20 +44,17 @@ Capturas de la versión publicada de Rued Games.
 
 ![Selector para jugar contra Stockfish con dificultad Media, blancas seleccionadas y sin reloj.](docs/images/rued-chess-niveles-stockfish.jpg)
 
-### Consejero Real
-
-![Lección del caballo del Consejero Real, con el caballo de d4 seleccionado y sus destinos legales resaltados, incluido f5.](docs/images/rued-chess-consejero-real.jpg)
-
 ## Modos y funcionalidades
 
 | Función | Qué puedes hacer |
 | --- | --- |
-| Ajedrez | Jugar entre dos personas en el mismo dispositivo o ante Stockfish 19 Lite en Fácil, Medio, Difícil o Experto. Fácil y Medio dejan más oportunidades; Difícil y Experto usan perfiles de búsqueda más fuertes. Incluye el Consejero Real, historial y análisis. |
-| Damas | Juega frente a frente o reta a un motor propio en Fácil, Medio, Difícil o Experto. Incluye reloj opcional, color configurable, capturas encadenadas, coronación, deshacer, rendición, revancha, tablero ajustable e historial exportable. |
+| Ajedrez | Jugar entre dos personas en el mismo dispositivo o ante Stockfish 19 Lite en Fácil, Medio, Difícil o Experto. Fácil y Medio dejan más oportunidades; Difícil y Experto usan perfiles de búsqueda más fuertes. Incluye la Guía de Ajedrez, historial y análisis. |
+| Damas | Aprende con cinco ejercicios interactivos en la Guía de Damas y conserva el progreso en este navegador. Juega frente a frente o reta a un motor propio en Fácil, Medio, Difícil o Experto. Incluye reloj opcional, color configurable, capturas encadenadas, coronación, deshacer, rendición, revancha, tablero ajustable e historial exportable. |
 | Sudoku | Resuelve tableros con cuatro dificultades y modo práctica. Incluye notas, pistas, revisión de errores, deshacer, reloj opcional y tamaño ajustable. |
 | Sopa de letras | Próximamente: búsqueda de palabras con selección táctil. |
 | Online | En pausa temporalmente. Las partidas locales y contra la máquina siguen disponibles. |
-| Consejero Real | Completar 13 lecciones de ajedrez, jugar una partida guiada sin reloj y pedir pistas en tres pasos. El consejero también puede advertirte si dejas expuesta una pieza. |
+| Guía de Ajedrez | Completar 13 lecciones de ajedrez, jugar una partida guiada sin reloj y pedir pistas en tres pasos. La guía también puede advertirte si dejas expuesta una pieza. |
+| Guía de Damas | Practicar movimiento, capturas, captura obligatoria, cadenas y coronación en cinco ejercicios guiados con progreso local. |
 | Historial y análisis | Revisar hasta 50 partidas, recorrer jugada a jugada, exportar en formato PGN y pedir a Stockfish una evaluación de las posiciones. |
 | Práctica personalizada | Volver a jugar posiciones de tus partidas analizadas y practicar temas como protección de piezas, capturas, jaques y mejora de posición. |
 | Controles de partida | Deshacer, girar y cambiar el tamaño del tablero, rendirse con confirmación o pedir revancha. Los finales tienen mensajes propios y la victoria se celebra con una corona animada. |
