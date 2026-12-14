@@ -4,7 +4,7 @@
 
 STRATEGY · LOGIC · PLAY
 
-**[Jugar la demo de Rued Games](https://rued-chess.pages.dev/)**
+**[Jugar la demo de Rued Games](https://rued-games.pages.dev/)**
 
 **Índice**
 
@@ -31,23 +31,23 @@ En **Juegos**, elige Ajedrez o Damas. En Ajedrez puedes jugar una partida local,
 
 ## Capturas de pantalla
 
-Capturas de la versión en desarrollo.
+Capturas de la versión publicada de Rued Games.
 
 ### Inicio
 
-![Portada de Rued Chess con el tablero en perspectiva y accesos a los modos de juego y aprendizaje.](docs/images/rued-chess-inicio.jpg)
+![Portada de Rued Games con el lema «Un juego. Un nuevo desafío.» y accesos a Ajedrez, Damas y Sudoku.](docs/images/rued-chess-inicio.jpg)
 
 ### Partida local
 
-![Tablero durante una partida local, con el último movimiento resaltado y la lista de jugadas en notación algebraica.](docs/images/rued-chess-pantalla-partida.jpg)
+![Partida local nueva con el tablero en su posición inicial y el panel de movimientos vacío.](docs/images/rued-chess-pantalla-partida.jpg)
 
 ### Contra la máquina
 
-![Selector de Stockfish con los niveles Fácil, Medio, Difícil y Experto y opción para elegir color.](docs/images/rued-chess-niveles-stockfish.jpg)
+![Selector para jugar contra Stockfish con dificultad Media, blancas seleccionadas y sin reloj.](docs/images/rued-chess-niveles-stockfish.jpg)
 
 ### Consejero Real
 
-![Lección del caballo con los destinos legales resaltados y la consigna de mover de d4 a f5.](docs/images/rued-chess-consejero-real.jpg)
+![Lección del caballo del Consejero Real, con el caballo de d4 seleccionado y sus destinos legales resaltados, incluido f5.](docs/images/rued-chess-consejero-real.jpg)
 
 ## Modos y funcionalidades
 
