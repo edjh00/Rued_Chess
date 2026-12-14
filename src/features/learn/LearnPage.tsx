@@ -28,8 +28,8 @@ export function LearnPage({ onGuided, onHistory, onPractice }: { onGuided: () =>
     setCompleted(next); setSolved(true); setSelected(null)
     setMessage(writeStorage('royal-chess.lessons.v1', JSON.stringify(next)) ? lesson.success : `${lesson.success} Tu navegador no pudo guardar el progreso.`)
   }
-  return <section className="learn-page page-enter"><div className="page-heading"><div><p className="eyebrow">APRENDE A TU RITMO</p><h1>Consejero Real<span>.</span></h1></div><Crown size={36}/></div><p className="page-intro">Desde tu primera pieza hasta tu primera partida. Aquí puedes probar, equivocarte y volver a intentarlo.</p>
-    <div className="lesson-tabs" role="group" aria-label="Modos del Consejero Real">
+  return <section className="learn-page page-enter"><div className="page-heading"><div><p className="eyebrow">APRENDE A TU RITMO</p><h1>Guía de Ajedrez<span>.</span></h1></div><Crown size={36}/></div><p className="page-intro">Desde tu primera pieza hasta tu primera partida. Aquí puedes probar, equivocarte y volver a intentarlo.</p>
+    <div className="lesson-tabs" role="group" aria-label="Modos de la Guía de Ajedrez">
       <button className={mode === 'lessons' ? 'secondary-button lesson-active' : 'secondary-button'} aria-pressed={mode === 'lessons'} onClick={() => setMode('lessons')}>Lecciones</button>
       <button className={mode === 'challenges' ? 'secondary-button lesson-active' : 'secondary-button'} aria-pressed={mode === 'challenges'} onClick={() => setMode('challenges')}>Retos guiados</button>
     </div>

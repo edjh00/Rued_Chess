@@ -43,9 +43,9 @@ export function CoachPanel({ game, enabled, canHelp, onToggle, onHighlight }: { 
     <button className="secondary-button quick-hint" disabled={!canHelp || loading} onClick={level === 3 ? clearHint : nextHint}>
       <Crown size={17} aria-hidden="true"/>{loading && canHelp ? 'Buscando pista…' : message && canHelp ? 'Reintentar pista' : canHelp ? hintLabel : 'Pedir pista'}
     </button>
-    {showCoach && <section className="coach-panel" aria-label="Consejero Real">
+    {showCoach && <section className="coach-panel" aria-label="Guía de Ajedrez">
       <div className="coach-heading">
-        <h3><Crown size={20} aria-hidden="true"/> Consejero Real</h3>
+        <h3><Crown size={20} aria-hidden="true"/> Guía de Ajedrez</h3>
         <button className="text-button" aria-pressed={enabled} onClick={() => { if (enabled) clearHint(); onToggle() }}>Avisos de riesgo</button>
       </div>
       <p aria-live="polite">{level === 0 && 'Pide una pista cuando necesites ayuda con una jugada.'}

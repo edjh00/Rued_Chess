@@ -9,7 +9,7 @@ export function OnlinePausedPage({ leaderboard = false }: { leaderboard?: boolea
     <div className="online-card online-paused-card">
       <p className="eyebrow">EN PAUSA</p>
       <h2>El tablero sigue abierto.</h2>
-      <p className="muted">El modo online y la clasificación están pausados temporalmente. Puedes seguir jugando partidas locales, enfrentarte a la máquina o aprender con el Consejero Real.</p>
+      <p className="muted">El modo online y la clasificación están pausados temporalmente. Puedes seguir jugando partidas locales, enfrentarte a la máquina o aprender con la Guía de Ajedrez.</p>
     </div>
   </section>
 }
