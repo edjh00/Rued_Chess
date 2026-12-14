@@ -4,7 +4,7 @@
 
 STRATEGY · LOGIC · PLAY
 
-**[Jugar la demo de Rued Games](https://rued-chess.pages.dev/)**
+**[Jugar la demo de Rued Games](https://rued-games.pages.dev/)**
 
 **Índice**
 
